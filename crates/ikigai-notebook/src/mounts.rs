@@ -34,8 +34,11 @@ impl ikigai_http::HttpTransport for Offline {
 /// directory of the config file; `data_home` is where the store keeps its bytes.
 pub fn modules(config_home: &Path, data_home: &Path) -> Result<Vec<Mounted>, String> {
     let app = Some(crate::FAMILY);
-    let store_config = ikigai_store::StoreConfig::load_in(config_home, data_home, app)
-        .map_err(|e| format!("notebook: the store's configuration does not read: {e}."))?;
+    // The dataset defaults to `<data home>/notebook/store`, never the shared `<data home>/store`
+    // another host on the machine may already hold open.
+    let store_config =
+        ikigai_store::StoreConfig::load_in(config_home, &data_home.join(crate::FAMILY), app)
+            .map_err(|e| format!("notebook: the store's configuration does not read: {e}."))?;
     let store = ikigai_store::DurableStore::open(&store_config.path).map_err(|e| {
         format!(
             "notebook: the store at {} does not open: {e}.",
