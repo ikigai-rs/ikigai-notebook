@@ -2429,6 +2429,7 @@ dependencies = [
  "ikigai-org",
  "ikigai-rdf",
  "ikigai-reason",
+ "ikigai-resolve",
  "ikigai-runtime",
  "ikigai-script",
  "ikigai-secret",
@@ -2439,6 +2440,7 @@ dependencies = [
  "ikigai-time",
  "ikigai-ui",
  "ikigai-web",
+ "tokio",
 ]
 
 [[package]]

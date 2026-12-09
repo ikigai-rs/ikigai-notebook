@@ -1,0 +1,10 @@
+#+title: Someday
+#+filetags: :someday:
+
+* Someday list
+  :PROPERTIES:
+  :ID:       someday-list
+  :END:
+  - Build a cold frame for the [[file:garden.md][garden]].
+  - Read everything on the [[file:reading.md][reading list]].
+  Back to [[file:projects.org][the projects]].

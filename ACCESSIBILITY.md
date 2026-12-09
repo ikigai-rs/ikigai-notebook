@@ -35,8 +35,19 @@ pinned exactly by a test, and this file will say what has not been tested.
 
 ### In scope
 
-Nothing yet. The repository is a scaffold: the crate has no functions, no binary and no page.
-As the host adds output people read, each kind is listed here with its form and its test:
+Today the host emits terminal text and serves a file's text over HTTP; it serves no composed
+page yet. Each item, with the test that pins it (all in `crates/ikigai-notebook/tests/host.rs`):
+
+- the start banner, one line each for every root, the socket and the page door:
+  `starts_on_the_sample_vault_and_names_its_doors`;
+- the unknown-key refusal: `an_unknown_key_refuses_naming_it_and_its_line`;
+- the missing-root refusal: `a_missing_root_refuses_naming_it`;
+- the non-loopback refusal: `a_bind_that_is_not_loopback_refuses`;
+- the mount and unmount lines: `a_root_line_added_is_mounted_and_one_removed_is_unmounted`;
+- a file's text on the page door (the file module's text answer, not an HTML page):
+  `the_page_door_shows_a_file_and_its_new_text_after_a_change`.
+
+Still to come, each to be listed here with its test when it exists:
 
 - the pages and screens it serves in a browser, composed with
   [ikigai-ui](https://github.com/ikigai-rs/ikigai-ui);
@@ -64,20 +75,22 @@ American English.
 
 ## Conformance status
 
-No conformance claim. There is no output to evaluate yet.
+No conformance claim. Only terminal text and plain file text are emitted so far.
 
 ## Evidence
 
 | Check | Result | Evidence |
 |---|---|---|
-| Pages checked by axe in every theme | Blocked | no page exists yet |
-| Pages operated from the keyboard alone | Blocked | no page exists yet |
-| Refusal sentences pinned by tests | Blocked | the crate emits no refusal yet |
-| Pages and terminal text read by a screen reader | Blocked | nothing to read yet; no screen-reader session has been run |
+| Pages checked by axe in every theme | Blocked | no composed HTML page exists yet; the axe job is not in CI (the hub adds it) |
+| Pages operated from the keyboard alone | Blocked | no composed HTML page exists yet |
+| Refusal sentences pinned by tests | Pass | the three start refusals and the banner are pinned word for word in `tests/host.rs`, run by `cargo test` in CI |
+| Banner and refusals carry no meaning in color or symbols | Pass | they are plain `format!` sentences with no color codes, pinned by the same tests (an interpolated path is printed as given: see Known limitations) |
+| Pages and terminal text read by a screen reader | Blocked | no screen-reader session has been run |
 
 ## Known limitations
 
-None known, because nothing is emitted yet.
+- A path or file name the host prints is printed as given, so a name holding a terminal control
+  character is not yet filtered.
 
 ## Contributor requirements
 
@@ -104,6 +117,7 @@ output people read.
 ### Change history
 
 - 2026-12-08: first version, for the scaffold.
+- 2026-12-08: the banner, the start refusals and the file reads move into scope.
 
 ## References
 

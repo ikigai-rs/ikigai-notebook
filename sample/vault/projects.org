@@ -1,0 +1,12 @@
+#+title: Projects
+#+filetags: :projects:
+
+* Garden                                                    :garden:
+  :PROPERTIES:
+  :ID:       garden-project
+  :STATUS:   active
+  :END:
+  The plan lives in [[file:garden.md][the garden note]].
+
+* Weekly review
+  Every Sunday; the notes go in [[file:journal.md][the journal]]. See also [[id:someday-list]].

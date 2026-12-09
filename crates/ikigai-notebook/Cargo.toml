@@ -43,3 +43,7 @@ ikigai-throttle = "0.8.0"
 ikigai-ui = "0.7.0"
 ikigai-ipc = "0.7.0"
 ikigai-web = "0.7.0"
+tokio = { version = "1.47", features = ["rt-multi-thread", "net"] }
+
+[dev-dependencies]
+ikigai-resolve = "0.8.0"

@@ -36,7 +36,28 @@ screens) and [ikigai-store](https://github.com/ikigai-rs/ikigai-store) (the pers
 It replaces [ikigai-cms](https://github.com/ikigai-rs/ikigai-cms) and its reading room,
 [ikigai-cms-web](https://github.com/ikigai-rs/ikigai-cms-web).
 
-Status: scaffold. This page describes the design. Nothing is built and nothing is published.
+Status: a skeleton. Nothing is published.
+
+## Try it
+
+```sh
+cargo install --locked --path crates/ikigai-notebook
+cat >> ~/.config/ikigai/config.toml <<CONF
+notebook.root = "vault=$PWD/sample/vault"
+CONF
+ikigai-notebook
+```
+
+The banner names each root, the socket and the page door. Open
+`http://127.0.0.1:1070/file/root/vault/path/index.md` to read a file. Add or remove a
+`notebook.root` line while it runs and the root is mounted or unmounted.
+
+Built: the binary and its `notebook.` keys (`notebook.http.bind`, `notebook.socket`,
+`notebook.root`), one jailed file root per `notebook.root` line, the owner's `0600` socket, and
+a read-only loopback page door that serves a file's text.
+
+Not built yet: the composed pages (`/` listing the roots, a file page in `ikigai-ui`'s shell),
+mounting the modules beyond `ikigai-fs`, sign-in, any write, and the QUIC door.
 
 ## License
 
