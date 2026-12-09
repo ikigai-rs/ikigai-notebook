@@ -1,0 +1,15 @@
+[package]
+name = "ikigai-notebook"
+description = "A host for linked notes over a knowledge graph: files you own lifted into RDF, with pages, blocks, backlinks and cited answers as resources."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+keywords = ["ikigai", "roc", "notes", "knowledge-graph", "rdf"]
+categories = ["command-line-utilities"]
+# A scaffold: nothing is published until the host starts and serves a page.
+publish = false
+
+[dependencies]
