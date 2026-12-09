@@ -13,3 +13,33 @@ categories = ["command-line-utilities"]
 publish = false
 
 [dependencies]
+# Every module the host will mount, at published releases on ONE ikigai-core line (0.5), in
+# gonk's composition order: peers first, then modules, the UI last. Each requirement is the
+# release on that line this host was resolved against; no code uses them yet (ledger #4823 step 1).
+# `ikigai-vector` is left out: no crate of that name is published.
+ikigai-core = "0.5.10"
+ikigai-store = { version = "0.7.2", features = ["persistent"] }
+ikigai-fs = "0.7.0"
+ikigai-sparql = "0.7.1"
+ikigai-shacl = "0.8.1"
+ikigai-reason = "0.7.0"
+ikigai-jsonld = "0.6.0"
+ikigai-rdf = "0.7.0"
+ikigai-fn = "0.13.0"
+ikigai-html = "0.7.0"
+ikigai-markdown = "0.7.0"
+ikigai-org = "0.7.0"
+ikigai-knowledge = "0.1.2"
+ikigai-llm = "0.22.0"
+ikigai-http = "0.9.0"
+ikigai-secret = "0.6.0"
+ikigai-lisp = "0.7.0"
+ikigai-script = "0.7.0"
+ikigai-runtime = "0.5.0"
+ikigai-log = "0.15.1"
+ikigai-diagram = "0.6.0"
+ikigai-time = "0.10.0"
+ikigai-throttle = "0.8.0"
+ikigai-ui = "0.7.0"
+ikigai-ipc = "0.7.0"
+ikigai-web = "0.7.0"
