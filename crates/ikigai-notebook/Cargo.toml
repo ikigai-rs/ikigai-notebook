@@ -13,10 +13,10 @@ categories = ["command-line-utilities"]
 publish = false
 
 [dependencies]
-# Every module the host will mount, at published releases on ONE ikigai-core line (0.5), in
-# gonk's composition order: peers first, then modules, the UI last. Each requirement is the
-# release on that line this host was resolved against; no code uses them yet (ledger #4823 step 1).
-# `ikigai-vector` is left out: no crate of that name is published.
+# Every module the host mounts, at published releases on ONE ikigai-core line (0.5), in gonk's
+# composition order: peers first, then modules, the UI last (src/mounts.rs). `ikigai-vector` is
+# left out: no crate of that name is published. `ikigai-runtime` and `ikigai-throttle` are left
+# out: neither binds a name of its own (see the pull request's "Choices for the hub").
 ikigai-core = "0.5.10"
 ikigai-store = { version = "0.7.2", features = ["persistent"] }
 ikigai-fs = "0.7.0"
@@ -35,15 +35,17 @@ ikigai-http = "0.9.0"
 ikigai-secret = "0.6.0"
 ikigai-lisp = "0.7.0"
 ikigai-script = "0.7.0"
-ikigai-runtime = "0.5.0"
 ikigai-log = "0.15.1"
 ikigai-diagram = "0.6.0"
 ikigai-time = "0.10.0"
-ikigai-throttle = "0.8.0"
 ikigai-ui = "0.7.0"
+ikigai-vocab = "0.5.10"
 ikigai-ipc = "0.7.0"
 ikigai-web = "0.7.0"
-tokio = { version = "1.47", features = ["rt-multi-thread", "net"] }
+async-trait = "0.1"
+tokio = { version = "1.47", features = ["rt-multi-thread", "net", "signal", "macros"] }
+toml = "0.9"
 
 [dev-dependencies]
+futures = "0.3"
 ikigai-resolve = "0.8.0"

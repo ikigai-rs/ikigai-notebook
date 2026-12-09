@@ -48,16 +48,23 @@ CONF
 ikigai-notebook
 ```
 
-The banner names each root, the socket and the page door. Open
-`http://127.0.0.1:1070/file/root/vault/path/index.md` to read a file. Add or remove a
-`notebook.root` line while it runs and the root is mounted or unmounted.
+The banner names each root, the socket and the page door. Open `http://127.0.0.1:1070/` for
+every root and the files it holds, each a link to its page, and follow one to read it (Markdown
+is rendered; any other file is shown as text). Add or remove a `notebook.root` line while it
+runs and the root is mounted or unmounted. `ikigai-notebook --help` prints the usage; Ctrl-C
+stops it and removes its socket.
 
 Built: the binary and its `notebook.` keys (`notebook.http.bind`, `notebook.socket`,
-`notebook.root`), one jailed file root per `notebook.root` line, the owner's `0600` socket, and
-a read-only loopback page door that serves a file's text.
+`notebook.root`, each value a TOML string, a trailing comment allowed), one jailed file root per
+`notebook.root` line, the modules the lock holds mounted in the host's kernel (its catalog
+answers at `urn:kernel:catalog` over the socket), the owner's `0600` socket, and a read-only
+loopback page door with two pages in `ikigai-ui`'s shell: `/` and
+`/file/root/{root}/path/{path}`. The roots are read-only on both doors.
 
-Not built yet: the composed pages (`/` listing the roots, a file page in `ikigai-ui`'s shell),
-mounting the modules beyond `ikigai-fs`, sign-in, any write, and the QUIC door.
+Not built yet: any write (a Sink or Delete of a file is refused on both doors), sign-in, the
+QUIC door, a page that updates by itself when its file changes (a reload shows the new text),
+pages that use the graph, a model or the runtime, and a network transport for `ikigai-llm` and
+`ikigai-http` (they mount, and every request through them answers that the host is offline).
 
 ## License
 
