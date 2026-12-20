@@ -44,7 +44,8 @@ impl fmt::Display for ScopeError {
             ScopeError::PersonBindsOutside(n) => {
                 write!(
                     f,
-                    "The person space binds {n}, which is outside the person namespace."
+                    "The person space binds {}, which is outside the person namespace. Remove that binding.",
+                    printable(n)
                 )
             }
             ScopeError::SealedInsidePerson(n) => {
