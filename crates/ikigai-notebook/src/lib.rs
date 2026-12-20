@@ -7,4 +7,4 @@
 //! roots.
 #![forbid(unsafe_code)]
 
-pub mod scope;
+pub mod person;

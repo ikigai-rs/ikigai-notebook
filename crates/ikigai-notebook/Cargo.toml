@@ -13,3 +13,10 @@ categories = ["command-line-utilities"]
 publish = false
 
 [dependencies]
+# The resolution chain the guard sits in: `Space`, `Scope::with_named`, `Kernel::issue_in`,
+# `Kernel::sealed`. 0.5.0 is the oldest release this builds and passes against (checked with
+# `cargo update -p ikigai-core --precise 0.5.0`).
+ikigai-core = "0.5.0"
+
+[dev-dependencies]
+futures = "0.3"
