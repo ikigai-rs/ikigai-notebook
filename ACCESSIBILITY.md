@@ -35,7 +35,11 @@ pinned exactly by a test, and this file will say what has not been tested.
 
 ### In scope
 
-Nothing yet. The repository is a scaffold: the crate has no functions, no binary and no page.
+One kind so far: the four person-guard refusal sentences in `person.rs` (a namespace with no
+segment after its scheme, a sealed prefix inside the namespace, one enclosing it, a person space
+binding a name outside it). Each is one sentence naming the fault and the fix, escapes control
+characters in names, and is pinned exactly by
+`refusal_sentences_are_pinned_and_escape_control_characters`. No binary and no page exist yet.
 As the host adds output people read, each kind is listed here with its form and its test:
 
 - the pages and screens it serves in a browser, composed with

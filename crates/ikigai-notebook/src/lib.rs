@@ -6,3 +6,5 @@
 //! loads, never code in this crate. The only names the host itself answers for are its file
 //! roots.
 #![forbid(unsafe_code)]
+
+pub mod person;
